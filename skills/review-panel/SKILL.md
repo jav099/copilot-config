@@ -64,19 +64,19 @@ Issue all four `Task` calls in a **single response** (one per `agent_type`). Giv
 ### Allocate models
 
 Set `model` explicitly on every `Task` call. Use the latest Sol model
-as the baseline, with optional reviewers using the latest Carbon model
+as the baseline, with optional reviewers using the latest Neon model
 and the latest Sonnet model:
 
 - Use **at most one Sonnet reviewer** across the four reviewers, including
   user-specified model mixes or reviewer-to-model mappings.
-- Use **at most one Carbon reviewer** across the four reviewers, including
+- Use **at most one Neon reviewer** across the four reviewers, including
   user-specified model mixes or reviewer-to-model mappings.
 - Use Sol for every remaining reviewer.
-- Default to **2 Sol + 1 Carbon + 1 Sonnet** for all change types.
-- Assign Carbon only to **engineer** or **architect**, choosing the role most
-  relevant to the change. Never assign Carbon to code-simplifier or the specialist.
+- Default to **2 Sol + 1 Neon + 1 Sonnet** for all change types.
+- Assign Neon only to **engineer** or **architect**, choosing the role most
+  relevant to the change. Never assign Neon to code-simplifier or the specialist.
 - Follow user-specified model mixes or mappings only when they meet both caps
-  and the Carbon role restriction. If a request violates any of these rules,
+  and the Neon role restriction. If a request violates any of these rules,
   ask the user for a compliant selection before spawning any reviewers.
 - Assign Sonnet to the most relevant remaining role and Sol to all other roles.
 
