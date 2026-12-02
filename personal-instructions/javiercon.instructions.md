@@ -69,3 +69,13 @@ await browser.close();
 
 Run scripts with `cd /tmp && node script.js`. If Playwright is not installed,
 run `cd /tmp && npm install playwright` first.
+
+### Committing
+
+Commit messages are not very important in Gerrit. What does matter is the CL description which is set in the following ways:
+
+- **First upload:** `git cl upload` starts with your local commit message or messages. You can edit the text before upload or supply it with `--commit-description`.
+- **Later uploads:** A normal squash upload keeps the description already in Gerrit. Use `git cl upload --edit-description` or `--commit-description` to change it with the upload.
+- **Without uploading code:** Run `git cl description` to edit the text now, or `git cl description -n +` to use your local commit messages. Gerrit [creates a new patch set](https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-message) on the same CL, with no file changes.
+
+Therefore, on subsequent commits after the first upload DO NOT MAKE A LONG COMMIT MESSAGE SINCE ONLY THE DESCRIPTION MATTERS. The commit message on subsequent uploads should be AT MOST a sentence long.

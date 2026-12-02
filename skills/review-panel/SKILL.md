@@ -39,6 +39,8 @@ Spawn **engineer**, **architect**, and **code-simplifier** every time.
 - **engineer** — correctness, bugs, edge cases, memory/thread safety, conventions, test coverage.
 - **architect** — design, abstractions, coupling, API surface, long-term maintainability, tradeoffs.
 - **code-simplifier** — behavior-preserving reductions in complexity, nesting, duplication, indirection, and unclear control or data flow.
+  Before giving a verdict, search related files for duplicate logic, including
+  unchanged sibling implementations.
 
 ## Step 3: Select the fourth reviewer
 
@@ -86,6 +88,7 @@ reviewer-to-model assignment.
 ```
 ## Change under review
 Source: [Gerrit CL / GitHub PR / local diff] [identifier]
+Source context: [repository and reviewed revision, or local checkout path]
 
 ## Objective
 [user request, PR body, or CL description]
@@ -99,12 +102,15 @@ Source: [Gerrit CL / GitHub PR / local diff] [identifier]
 [role-specific focus from Step 2/3]
 
 ## Review scope
-Review only whether this change correctly and safely implements the stated objective.
+Keep findings tied to this change and its stated objective.
 
-You may inspect surrounding code for context, but report a finding only when it:
+Inspect related code for context. Report a finding only when it:
 - Is introduced, exposed, or materially worsened by this change.
 - Directly prevents the stated objective.
 - Is necessary to understand a concrete failure in the changed behavior.
+
+New duplication is in scope even if the matching implementation is unchanged.
+Anchor the finding to the changed code and cite both locations.
 
 Do not report unrelated pre-existing defects, broad refactoring opportunities,
 general cleanup, or improvements outside the requested change.
@@ -125,9 +131,9 @@ Merge the four reports into one. The final report must use this format every
 time, even when the user does not specify an output format:
 
 1. **De-duplicate** findings raised by multiple reviewers (note the agreement — it raises confidence).
-2. **Enforce the review boundary** before including a finding. Confirm that it is
-   causally related to the change and relevant to the stated objective. Exclude
-   scope-creep findings even when multiple reviewers raised them.
+2. **Enforce the review boundary** before including a finding. Apply the review
+   scope above, including the rule for new duplication. Exclude unrelated
+   findings even when multiple reviewers raised them.
 3. **Order by severity**: Critical → Warning → Suggestion → Nit.
 4. Number findings sequentially across all severities.
 5. Present findings in one Markdown table with exactly these columns:
@@ -144,5 +150,5 @@ time, even when the user does not specify an output format:
    partially agree, disagree, or mark it uncertain, with a concise rationale
    and priority.
 9. After the table, note reviewer disagreements explicitly. If there are none,
-   say so.
+   say so. Report any source access limits that prevented a required check.
 10. End with an **overall verdict** and the single most important next action.
