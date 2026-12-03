@@ -79,3 +79,7 @@ Commit messages are not very important in Gerrit. What does matter is the CL des
 - **Without uploading code:** Run `git cl description` to edit the text now, or `git cl description -n +` to use your local commit messages. Gerrit [creates a new patch set](https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-message) on the same CL, with no file changes.
 
 Therefore, on subsequent commits after the first upload DO NOT MAKE A LONG COMMIT MESSAGE SINCE ONLY THE DESCRIPTION MATTERS. The commit message on subsequent uploads should be AT MOST a sentence long.
+
+### Uploading to Gerrit
+
+If you run into issues uploading to Gerrit, set the env var LUCI_BYPASS_REAUTH=1.
